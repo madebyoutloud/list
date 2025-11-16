@@ -1,0 +1,107 @@
+import type { Factory, MaybeFactory } from './types.js'
+
+export class List<T> extends Array<T> {
+  generator?: () => T
+
+  static from<T>(arrayLike: ArrayLike<T>): List<T> {
+    return super.from(arrayLike) as List<T>
+  }
+
+  /**
+   * Creates a List with a generator function, that can be used to generate new items with `create` method.
+   */
+  static generator<T>(arrayLike: ArrayLike<T>, generator: () => T): List<T> {
+    const list = List.from(arrayLike)
+    list.generator = generator
+
+    return list
+  }
+
+  /**
+   * Removes item from the list and returns its `index`, or `-1` if not found.
+   */
+  pull(item: T): number {
+    const index = this.indexOf(item)
+    index !== -1 && this.splice(index, 1)
+
+    return index
+  }
+
+  /**
+   * Conditionally pushes an item to the list and returns its `index`, or `-1` if not added.
+   */
+  pushIf<Conditional>(conditional: Conditional, value: Factory<T, Conditional>, factory: true): number
+  pushIf<Conditional>(conditional: Conditional, value: T, factory?: false): number
+  pushIf<Conditional>(conditional: Conditional, value: MaybeFactory<T, Conditional>, factory?: boolean): number {
+    if (!conditional) {
+      return -1
+    }
+
+    if (factory) {
+      const valueFactory = value as Factory<T, Conditional>
+      return this.push(valueFactory(conditional))
+    }
+
+    return this.push(value as T)
+  }
+
+  /**
+   * Adds an item to the list and returns the list itself for chaining.
+   */
+  add(item: T): this {
+    this.push(item)
+    return this
+  }
+
+  /**
+   * Removes an item to the list and returns the list itself for chaining.
+   */
+  remove(item: T): this {
+    this.pull(item)
+    return this
+  }
+
+  /**
+   * Conditionally adds an item to the list and returns the list itself for chaining.
+   */
+  addIf<Conditional>(conditional: Conditional, value: Factory<T, Conditional>, factory: true): this
+  addIf<Conditional>(conditional: Conditional, value: T, factory?: false): this
+  addIf<Conditional>(conditional: Conditional, value: MaybeFactory<T, Conditional>, factory?: boolean): this {
+    this.pushIf<Conditional>(conditional, value as T, factory as false)
+    return this
+  }
+
+  /**
+   * Returns a new array with all non-nullable items.
+   */
+  toCompact() {
+    return this.filter((item): item is NonNullable<T> => {
+      return item !== null && item !== undefined
+    })
+  }
+
+  /**
+   * Returns a plain array with all items.
+   */
+  toArray(): T[] {
+    return Array.from(this)
+  }
+
+  /**
+   * Generates a new item using the generator function.
+   */
+  generate() {
+    if (!this.generator) {
+      throw new Error('No generator function defined.')
+    }
+
+    return this.generator()
+  }
+
+  /**
+   * Generates a new item and adds it to the list.
+   */
+  create() {
+    this.push(this.generate())
+  }
+}
