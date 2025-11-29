@@ -1,5 +1,12 @@
 import type { Factory, MaybeFactory } from './types.js'
 
+export interface List<T> {
+  filter<S extends T>(predicate: (value: T, index: number, array: T[]) => value is S, thisArg?: any): List<S>
+  filter(predicate: (value: T, index: number, array: T[]) => unknown, thisArg?: any): List<T>
+  map<U>(callbackfn: (value: T, index: number, array: T[]) => U, thisArg?: any): List<U>
+}
+
+// eslint-disable-next-line @typescript-eslint/no-unsafe-declaration-merging
 export class List<T> extends Array<T> {
   generator?: () => T
 
@@ -72,22 +79,6 @@ export class List<T> extends Array<T> {
   }
 
   /**
-   * Returns a new array with all non-nullable items.
-   */
-  toCompact() {
-    return this.filter((item): item is NonNullable<T> => {
-      return item !== null && item !== undefined
-    })
-  }
-
-  /**
-   * Returns a plain array with all items.
-   */
-  toArray(): T[] {
-    return Array.from(this)
-  }
-
-  /**
    * Generates a new item using the generator function.
    */
   generate() {
@@ -103,5 +94,42 @@ export class List<T> extends Array<T> {
    */
   create() {
     this.push(this.generate())
+  }
+
+  /**
+   * Removes duplicate items from the list.
+   */
+  unique() {
+    for (let i = this.length - 1; i > 0; i--) {
+      const item = this[i]!
+      if (this.indexOf(item) !== i) {
+        this.splice(i, 1)
+      }
+    }
+
+    return this
+  }
+
+  /**
+   * Returns a new array with all unique items.
+   */
+  toUnique() {
+    return this.filter((value, index, array) => array.indexOf(value) === index)
+  }
+
+  /**
+   * Returns a new array with all non-nullable items.
+   */
+  toCompact() {
+    return this.filter((item): item is NonNullable<T> => {
+      return item !== null && item !== undefined
+    })
+  }
+
+  /**
+   * Returns a plain array with all items.
+   */
+  toArray(): T[] {
+    return Array.from(this)
   }
 }

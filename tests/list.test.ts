@@ -67,6 +67,26 @@ describe('List', () => {
     expect(list[0]).toHaveProperty('name', 'Generated')
   })
 
+  it('unique', async () => {
+    const list = List.from([1, 1, 2, 3, 2])
+
+    expect(list.length).toBe(5)
+
+    const unique = list.unique()
+    expect(unique).toEqual([1, 2, 3])
+    expect(unique).toBe(list)
+  })
+
+  it('toUnique', async () => {
+    const list = List.from([1, 1, 2, 3, 2])
+
+    expect(list.length).toBe(5)
+
+    const unique = list.toUnique()
+    expect(unique).toEqual([1, 2, 3])
+    expect(unique).not.toBe(list)
+  })
+
   it('toCompact', async () => {
     const list = List.from([1, null, 3, undefined, 5])
 
@@ -75,12 +95,25 @@ describe('List', () => {
 
     const compacted = list.toCompact()
     expect(compacted).toEqual([1, 3, 5])
-    expectTypeOf(compacted).toEqualTypeOf<number[]>()
+    expect(compacted).not.toBe(list)
+    expectTypeOf(compacted).toEqualTypeOf<List<number>>()
   })
 
   it('toArray', async () => {
     const list = List.from([1, 2])
 
     expect(list.toArray().constructor).toBe(Array)
+  })
+
+  it('filter returns list', async () => {
+    const list = List.from([1, 2]).filter((item) => item > 1)
+
+    expect(list.constructor).toBe(List)
+  })
+
+  it('maps returns list', async () => {
+    const list = List.from([1, 2]).map((item) => item * 2)
+
+    expect(list.constructor).toBe(List)
   })
 })
