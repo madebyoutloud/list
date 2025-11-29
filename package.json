@@ -1,7 +1,7 @@
 {
   "name": "@outloud/list",
   "type": "module",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "",
   "engines": {
     "node": ">=20"
