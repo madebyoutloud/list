@@ -53,18 +53,21 @@ export class List<T> extends Array<T> {
   }
 
   /**
-   * Adds an item to the list and returns the list itself for chaining.
+   * Adds items to the list and returns the list itself for chaining.
    */
-  add(item: T): this {
-    this.push(item)
+  add(...items: T[]): this {
+    this.push(...items)
     return this
   }
 
   /**
-   * Removes an item to the list and returns the list itself for chaining.
+   * Removes items from the list and returns the list itself for chaining.
    */
-  remove(item: T): this {
-    this.pull(item)
+  remove(...items: T[]): this {
+    for (const item of items) {
+      this.pull(item)
+    }
+
     return this
   }
 
