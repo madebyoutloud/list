@@ -72,6 +72,14 @@ export class List<T> extends Array<T> {
   }
 
   /**
+   * Merges items into the list and returns the list itself for chaining.
+   */
+  merge(items: T[]): this {
+    this.push(...items)
+    return this
+  }
+
+  /**
    * Conditionally adds an item to the list and returns the list itself for chaining.
    */
   addIf<Conditional>(conditional: Conditional, value: Factory<T, Conditional>, factory: true): this
