@@ -10,6 +10,21 @@ export interface List<T> {
 export class List<T> extends Array<T> {
   generator?: () => T
 
+  /** Returns the first element of the list. */
+  get first(): T | undefined {
+    return this[0]
+  }
+
+  /** Returns the last element of the list. */
+  get last(): T | undefined {
+    return this[this.length - 1]
+  }
+
+  /** Returns whether the list is empty. */
+  get isEmpty(): boolean {
+    return this.length === 0
+  }
+
   static from<T>(arrayLike: ArrayLike<T>): List<T> {
     return super.from(arrayLike) as List<T>
   }
