@@ -1,13 +1,13 @@
 import type { Factory, MaybeFactory } from './types.js'
 
-export interface List<T> {
+export interface List<T = any> {
   filter<S extends T>(predicate: (value: T, index: number, array: T[]) => value is S, thisArg?: any): List<S>
   filter(predicate: (value: T, index: number, array: T[]) => unknown, thisArg?: any): List<T>
   map<U>(callbackfn: (value: T, index: number, array: T[]) => U, thisArg?: any): List<U>
 }
 
 // eslint-disable-next-line @typescript-eslint/no-unsafe-declaration-merging
-export class List<T> extends Array<T> {
+export class List<T = any> extends Array<T> {
   declare private generator?: () => T
 
   /** Returns the first element of the list. */
