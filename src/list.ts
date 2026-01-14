@@ -8,7 +8,7 @@ export interface List<T> {
 
 // eslint-disable-next-line @typescript-eslint/no-unsafe-declaration-merging
 export class List<T> extends Array<T> {
-  generator?: () => T
+  declare private generator?: () => T
 
   /** Returns the first element of the list. */
   get first(): T | undefined {
@@ -34,7 +34,7 @@ export class List<T> extends Array<T> {
    */
   static generator<T>(arrayLike: ArrayLike<T>, generator: () => T): List<T> {
     const list = List.from(arrayLike)
-    list.generator = generator
+    Object.defineProperty(list, 'generator', { value: generator, enumerable: false })
 
     return list
   }
