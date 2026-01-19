@@ -2,13 +2,21 @@
   "name": "@outloud/list",
   "type": "module",
   "version": "0.1.5",
-  "description": "",
-  "engines": {
-    "node": ">=20"
+  "description": "A type-safe extended Array class with chainable utility methods for list manipulation and generation",
+  "license": "MIT",
+  "homepage": "https://github.com/madebyoutloud/list",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/madebyoutloud/list.git"
   },
+  "keywords": [
+    "array",
+    "list"
+  ],
   "files": [
     "dist"
   ],
+  "sideEffects": false,
   "module": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "source": "./src/index.ts",
